@@ -1,0 +1,1270 @@
+---
+title: "Regresión logística binaria"
+subtitle: "ejercicio Práctico"
+author: 
+  - name: Edison Rivera Rivera<br>Katerine Petrel Bernal<br>Antonio Jaraba<br>Adriana Constanza Rodriguez<br>Yesica Lorena Jaramillo
+    affiliation: "Escuela Superior de Administración Pública"
+    affiliation-url: "https://www.esap.edu.co/"
+date: today
+lang: es
+title-block-banner: "#98b6ed"
+
+format:
+  html:
+    page-layout: full
+    fontsize: 14pt
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    number-sections: true
+    code-fold: true
+    code-summary: "Ver código"
+    theme: dark
+    highlight-style: monokai
+    html-math-method: katex
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-overflow: scroll
+    favicon: favicon.ico
+    css: estilos.css
+    
+editor: visual
+
+knitr:
+  opts_chunk:
+    message: false
+    warning: false
+    fig.align: center
+    fig.width: 6
+    fig.height: 6
+    out.width: "70%"
+---
+
+```{=html}
+<div style="position:absolute; top:10px; right:10px;">
+<img src="Logo_Esap.png" width="150">
+</div>
+```
+
+```{=html}
+<style>
+body{
+  background-color:#f7f6ed;
+  font-size:130%;
+  text-align:justify;
+}
+</style>
+```
+
+# . Solucion de actividades
+
+## .Actividad 1. Comprensión teórica
+
+**1. ¿Por qué es apropiado utilizar la regresión logística binaria cuando existen dos categorías en la variable dependiente?**
+
+Porque permite calcular la probabilidad de que ocurra o no un determinado evento. Por ejemplo, en una alcaldía podemos estimar si un trámite administrativo se retrasará (1) o no se retrasará (0), obteniendo probabilidades entre 0 y 1.
+
+**2. ¿Cuál es la diferencia entre probabilidad y momios (odds)?**
+
+La probabilidad indica qué tan posible es que ocurra un evento, mientras que los momios relacionan la posibilidad de que ocurra con la posibilidad de que no ocurra.
+
+Por ejemplo, si un trámite tiene una probabilidad de retraso del 80 %, sus momios serían:
+
+$$
+Odds = \frac{0.80}{1-0.80} = 4
+$$
+Esto significa que los momios de retraso son de 4 a 1.
+
+**3. ¿Qué representa el logit?**
+
+Representa el logaritmo natural de los momios. Permite relacionar las variables explicativas con el evento que se desea predecir mediante el modelo estadístico.
+
+**4. ¿Cómo interpretar un OR superior o inferior a 1?**
+- OR superior a 1: aumentan los momios de ocurrencia del evento.
+- OR inferior a 1: disminuyen los momios de ocurrencia del evento.
+- OR igual a 1: no existe cambio en los momios asociado a esa variable.
+5. ¿Por qué el OR no representa directamente un cambio en puntos porcentuales de probabilidad?
+
+Porque el OR mide cambios en los momios y no directamente en la probabilidad. La variación de la probabilidad depende de las condiciones iniciales y de las demás variables incluidas en el modelo.
+
+## .Actividad 2. Interpretación de resultados
+
+**Resultados del modelo**
+
+| Variable | Coeficiente | OR | Valor p |
+|---|---:|---:|---:|
+| Complejidad | 0.3595 | 1.4326 | < 0.0001 |
+| Carga de trabajo | 0.0249 | 1.0252 | < 0.0001 |
+| Funcionarios | -0.0638 | 0.9382 | 0.0015 |
+| Digitalización | -0.0188 | 0.9814 | < 0.0001 |
+| Documentos incompletos | 1.1658 | 3.2083 | < 0.0001 |
+| Capacitación | -0.0239 | 0.9764 | 0.0006 |
+
+**1. ¿Cuáles variables tienen coeficientes positivos?**
+
+La complejidad, la carga de trabajo y los documentos 
+incompletos. Estas variables se relacionan con un 
+mayor riesgo de retraso en los trámites administrativos.
+
+**2. ¿Cuáles variables tienen coeficientes negativos?**
+
+El número de funcionarios, la digitalización y la 
+capacitación. Estas variables se relacionan con una 
+disminución del riesgo de retraso.
+
+**3. ¿Cuáles variables son estadísticamente 
+significativas al 5 %?**
+
+Las seis variables explicativas son estadísticamente 
+significativas, debido a que sus valores p son 
+inferiores a 0.05.
+
+**4. ¿Cómo se interpreta el OR de documentos 
+incompletos?**
+
+El OR de 3.2083 indica que los trámites con documentos 
+incompletos tienen aproximadamente 3.21 veces los 
+momios de presentar retrasos frente a los trámites 
+con documentación completa, manteniendo constantes 
+las demás variables.
+
+**5. ¿Cómo se interpreta el OR de digitalización?**
+
+Por cada punto porcentual adicional de digitalización, 
+los momios de retraso disminuyen aproximadamente 
+un 1.86 %, manteniendo constantes las demás variables.
+
+El cálculo se realiza de la siguiente manera:
+
+$$
+(1-0.9814)\times100=1.86\%
+$$
+
+**6. ¿Es posible afirmar que una variable causa 
+el retraso?**
+
+No, porque el modelo permite identificar asociaciones 
+estadísticas entre las variables, pero no demuestra 
+una relación de causalidad. Además, los datos 
+utilizados en este ejercicio son simulados.
+
+# .Actividad 3. Cambio del umbral de clasificación
+
+Se realiza nuevamente la clasificación utilizando los 
+umbrales de 0.40 y 0.60, con el propósito de comparar 
+la capacidad del modelo para detectar retrasos en los 
+trámites administrativos.
+
+
+**Preparación de los datos y del modelo**
+
+```{r}
+set.seed(2026)
+
+n <- 1200
+
+datos <- data.frame(
+  complejidad = sample(1:5, n, replace = TRUE),
+  carga_trabajo = round(runif(n, 10, 100), 1),
+  funcionarios = sample(2:15, n, replace = TRUE),
+  digitalizacion = round(runif(n, 0, 100), 1),
+  documentos_incompletos = rbinom(n, 1, 0.25),
+  capacitacion = round(runif(n, 0, 40), 1)
+)
+
+eta <- -2.3 +
+  0.38 * datos$complejidad +
+  0.025 * datos$carga_trabajo -
+  0.10 * datos$funcionarios -
+  0.018 * datos$digitalizacion +
+  0.95 * datos$documentos_incompletos -
+  0.025 * datos$capacitacion
+
+p_retraso <- 1 / (1 + exp(-eta))
+
+datos$retraso <- rbinom(n, 1, p_retraso)
+
+set.seed(123)
+
+indices_entrenamiento <- unlist(
+  lapply(split(seq_len(nrow(datos)), datos$retraso), function(ind) {
+    sample(ind, size = floor(0.70 * length(ind)))
+  })
+)
+
+entrenamiento <- datos[indices_entrenamiento, ]
+prueba <- datos[-indices_entrenamiento, ]
+
+modelo_train <- glm(
+  retraso ~ complejidad + carga_trabajo + funcionarios +
+    digitalizacion + documentos_incompletos + capacitacion,
+  data = entrenamiento,
+  family = binomial(link = "logit")
+)
+
+prob_prueba <- predict(
+  modelo_train,
+  newdata = prueba,
+  type = "response"
+)
+
+head(prob_prueba)
+```
+
+**Clasificación con umbral de 0.40**
+
+```{r}
+pred_040 <- ifelse(prob_prueba >= 0.40, 1, 0)
+
+matriz_040 <- table(
+  Observado = prueba$retraso,
+  Predicho = factor(pred_040, levels = c(0, 1))
+)
+
+matriz_040
+```
+
+**Clasificación con umbral de 0.60**
+
+```{r}
+pred_060 <- ifelse(prob_prueba >= 0.60, 1, 0)
+
+matriz_060 <- table(
+  Observado = prueba$retraso,
+  Predicho = factor(pred_060, levels = c(0, 1))
+)
+
+matriz_060
+```
+
+**Cálculo de la sensibilidad**
+
+```{r}
+sensibilidad_040 <- matriz_040["1","1"] /
+  sum(matriz_040["1",])
+
+sensibilidad_060 <- matriz_060["1","1"] /
+  sum(matriz_060["1",])
+
+sensibilidad_040
+sensibilidad_060
+```
+
+**Comparación de resultados**
+
+```{r}
+comparacion <- data.frame(
+  Umbral = c(0.40, 0.60),
+  Sensibilidad = round(c(
+    sensibilidad_040,
+    sensibilidad_060
+  ), 3),
+  Falsos_positivos = c(
+    matriz_040["0","1"],
+    matriz_060["0","1"]
+  ),
+  Falsos_negativos = c(
+    matriz_040["1","0"],
+    matriz_060["1","0"]
+  )
+)
+
+knitr::kable(comparacion)
+```
+
+## .Respuestas
+
+**1. ¿Qué sucede con la sensibilidad al disminuir 
+el umbral?**
+
+Al disminuir el umbral de clasificación, la sensibilidad 
+tiende a aumentar, debido a que el modelo identifica 
+una mayor cantidad de trámites que realmente presentan 
+retrasos. Esto permite detectar oportunamente posibles 
+problemas en la gestión administrativa.
+
+**2. ¿Qué sucede con la cantidad de falsos positivos?**
+
+Al disminuir el umbral, los falsos positivos pueden 
+aumentar, debido a que algunos trámites son clasificados 
+como posibles retrasos, aunque realmente se cumplan 
+dentro de los tiempos establecidos.
+
+Esta situación puede generar revisiones innecesarias 
+y una mayor carga de trabajo para los funcionarios.
+
+**3. ¿Qué umbral recomendaría para detectar la mayor
+cantidad posible de retrasos y cuáles serían sus costos?**
+
+Recomendaría utilizar el umbral de 0.40, porque permite 
+generar alertas de manera más preventiva e identificar 
+una mayor cantidad de trámites con riesgo de retraso.
+
+Sin embargo, esta decisión puede aumentar los falsos 
+positivos, generar una mayor carga laboral y requerir 
+más recursos humanos y administrativos.
+
+Por lo tanto, la entidad debe buscar un equilibrio entre 
+la prevención de los retrasos y la capacidad institucional 
+para atender las alertas generadas por el modelo.
+
+# .Actividad 4. Nuevo problema de clasificación
+
+## .Planteamiento del problema
+
+Una alcaldía municipal necesita identificar cuáles 
+solicitudes ciudadanas requieren una revisión 
+especializada, con el propósito de mejorar la calidad 
+de la atención y optimizar los recursos institucionales.
+
+**Variable dependiente**
+
+La variable dependiente será la necesidad de revisión 
+especializada, representada mediante dos categorías:
+
+- 1 = Sí requiere revisión especializada.
+- 0 = No requiere revisión especializada.
+
+**Variables explicativas**
+
+| Variable | Descripción | Tipo |
+|---|---|---|
+| Complejidad | Nivel de complejidad de 1 a 5 | Ordinal |
+| Cantidad de documentos | Número de documentos adjuntos | Numérica |
+| Documentación incompleta | 1 = Sí, 0 = No | Binaria |
+| Tipo de solicitud | Petición, queja, reclamo o sugerencia | Categórica |
+| Dependencias involucradas | Número de dependencias que intervienen | Numérica |
+
+**Unidad de análisis**
+
+Cada solicitud ciudadana radicada ante la alcaldía 
+municipal.
+
+**Fuente de información**
+
+La información se podría obtener del sistema 
+institucional de gestión documental y de los registros 
+de peticiones, quejas, reclamos, sugerencias y 
+denuncias (PQRSD).
+
+**Consecuencias de un falso positivo**
+
+Un falso positivo ocurre cuando el modelo indica 
+que una solicitud necesita revisión especializada, 
+aunque realmente no la requiere.
+
+Esto puede generar una mayor carga laboral, 
+revisiones innecesarias y un uso inadecuado de 
+los recursos institucionales.
+
+**Consecuencias de un falso negativo**
+
+Un falso negativo ocurre cuando una solicitud 
+requiere revisión especializada, pero el modelo 
+no logra identificarla.
+
+Esto podría ocasionar respuestas inadecuadas, 
+retrasos administrativos y afectaciones a los 
+derechos de los ciudadanos.
+
+**Métrica de evaluación prioritaria**
+
+La métrica prioritaria sería la sensibilidad, 
+porque permite evaluar la capacidad del modelo 
+para identificar correctamente las solicitudes 
+que necesitan revisión especializada.
+
+**Conclusión**
+
+La regresión logística binaria puede convertirse 
+en una herramienta de apoyo para la Administración 
+Pública, facilitando la identificación de solicitudes 
+que requieren mayor atención.
+
+## .Actividad 5. Proyecto aplicado
+
+## .Título del proyecto
+
+**Modelo de regresión logística binaria para predecir 
+el riesgo de mora en el pago del impuesto predial 
+en el municipio de Fresno, Tolima.**
+
+**1. Planteamiento del problema**
+
+El impuesto predial constituye una fuente importante 
+de ingresos propios para los municipios, ya que 
+permite financiar programas, proyectos y servicios 
+orientados al bienestar de la comunidad.
+
+La mora en el pago de este impuesto puede afectar 
+la capacidad financiera de la administración 
+municipal y dificultar el cumplimiento de sus 
+metas de inversión.
+
+Por esta razón, se propone desarrollar un modelo 
+de regresión logística binaria que permita identificar 
+los factores asociados con el riesgo de mora y 
+facilite la implementación de estrategias preventivas 
+para mejorar el recaudo.
+
+**2. Pregunta de investigación**
+
+¿Qué factores están asociados con la probabilidad 
+de que un contribuyente presente mora en el pago 
+del impuesto predial en el municipio de Fresno, Tolima?
+
+**3. Objetivo general**
+
+Desarrollar un modelo de regresión logística binaria 
+que permita estimar la probabilidad de mora en el 
+pago del impuesto predial, mediante el análisis 
+de variables económicas, territoriales y 
+administrativas, utilizando una base de datos simulada.
+
+Sin embargo, los resultados del modelo deben ser 
+utilizados como apoyo a la toma de decisiones y no 
+como sustituto del criterio de los funcionarios.
+
+
+**4. Definición y justificación de variables**
+
+Variable dependiente
+
+Mora en el pago del impuesto predial:
+
+- 1 = Contribuyente en mora.
+- 0 = Contribuyente al día.
+
+**Variables explicativas**
+
+| Variable | Descripción | Tipo |
+|---|---|---|
+| Ingresos | Ingresos mensuales en millones de pesos | Numérica |
+| Valor del impuesto | Valor anual del impuesto en millones de pesos | Numérica |
+| Zona rural | 1 = Rural, 0 = Urbana | Binaria |
+| Mora anterior | 1 = Sí, 0 = No | Binaria |
+| Notificación | 1 = Recibió recordatorio, 0 = No | Binaria |
+| Facilidad de pago | 1 = Tiene acceso, 0 = No | Binaria |
+
+
+**Justificación de las variables**
+
+- **Ingresos:** permiten analizar la capacidad 
+  económica del contribuyente.
+
+- **Valor del impuesto:** permite identificar si 
+  una mayor obligación tributaria se relaciona 
+  con el riesgo de mora.
+
+- **Zona rural:** permite analizar posibles 
+  diferencias territoriales en el cumplimiento 
+  tributario.
+
+- **Mora anterior:** permite identificar antecedentes 
+  de incumplimiento en el pago del impuesto.
+
+- **Notificación:** permite evaluar la relación 
+  entre los recordatorios de pago y el cumplimiento.
+
+- **Facilidad de pago:** permite analizar si el acceso 
+  a alternativas de pago se relaciona con una menor 
+  probabilidad de mora.
+  
+  
+  **5. Simulación de la base de datos**
+
+Se genera una base de datos simulada de 1200 
+contribuyentes del impuesto predial, con fines 
+exclusivamente académicos.
+
+```{r}
+set.seed(2026)
+
+n <- 1200
+
+datos_predial <- data.frame(
+  ingresos = round(runif(n, 0.8, 8), 2),
+  valor_impuesto = round(runif(n, 0.1, 3), 2),
+  zona_rural = rbinom(n, 1, 0.45),
+  mora_anterior = rbinom(n, 1, 0.35),
+  notificacion = rbinom(n, 1, 0.65),
+  facilidad_pago = rbinom(n, 1, 0.50)
+)
+
+eta_predial <- -0.8 -
+  0.45 * datos_predial$ingresos +
+  0.65 * datos_predial$valor_impuesto +
+  0.55 * datos_predial$zona_rural +
+  1.30 * datos_predial$mora_anterior -
+  0.75 * datos_predial$notificacion -
+  0.60 * datos_predial$facilidad_pago
+
+prob_mora <- plogis(eta_predial)
+
+datos_predial$mora <- rbinom(n, 1, prob_mora)
+
+head(datos_predial)
+```
+
+**Resumen estadístico de la base de datos**
+
+```{r}
+summary(datos_predial)
+```
+
+**Distribución de la variable dependiente**
+
+```{r}
+table(datos_predial$mora)
+
+round(prop.table(table(datos_predial$mora)) * 100, 2)
+```
+
+**Representación gráfica**
+
+```{r}
+barplot(
+  table(datos_predial$mora),
+  names.arg = c("Al día", "En mora"),
+  col = c("steelblue", "tomato"),
+  main = "Estado de pago del impuesto predial",
+  ylab = "Número de contribuyentes"
+)
+```
+
+**Interpretación de los resultados**
+
+De los 1200 contribuyentes simulados, 964 se 
+encuentran al día con el pago del impuesto predial, 
+lo que representa el 80.33 %, mientras que 236 
+presentan mora, equivalentes al 19.67 %.
+
+Estos resultados permiten observar que aproximadamente 
+uno de cada cinco contribuyentes presenta mora dentro 
+del escenario simulado.
+
+También se evidencia un desequilibrio entre las 
+categorías de la variable dependiente, aspecto que 
+debe tenerse en cuenta al evaluar el modelo.
+
+
+**6. Estimación del modelo de regresión logística binaria**
+
+**División de la base de datos**
+
+Se divide la base de datos en dos conjuntos, utilizando 
+aproximadamente el 70 % de las observaciones para 
+entrenar el modelo y el 30 % para evaluar su capacidad 
+predictiva.
+
+```{r}
+set.seed(123)
+
+indices_predial <- unlist(
+  lapply(
+    split(seq_len(nrow(datos_predial)), datos_predial$mora),
+    function(ind) {
+      sample(ind, size = floor(0.70 * length(ind)))
+    }
+  )
+)
+
+entrenamiento_predial <- datos_predial[indices_predial, ]
+
+prueba_predial <- datos_predial[-indices_predial, ]
+
+nrow(entrenamiento_predial)
+nrow(prueba_predial)
+```
+
+**Construcción del modelo logístico**
+
+```{r}
+modelo_predial <- glm(
+  mora ~ ingresos + valor_impuesto + zona_rural +
+    mora_anterior + notificacion + facilidad_pago,
+  data = entrenamiento_predial,
+  family = binomial(link = "logit")
+)
+
+summary(modelo_predial)
+```
+
+**Cálculo de los Odds Ratio**
+
+```{r}
+OR_predial <- exp(coef(modelo_predial))
+
+OR_predial
+```
+
+**Tabla de resultados del modelo**
+
+```{r}
+tabla_predial <- data.frame(
+  Variable = names(coef(modelo_predial)),
+  Coeficiente = round(coef(modelo_predial), 4),
+  OR = round(exp(coef(modelo_predial)), 4),
+  Valor_p = signif(
+    summary(modelo_predial)$coefficients[, 4], 4
+  )
+)
+
+knitr::kable(tabla_predial, row.names = FALSE)
+```
+
+**Intervalos de confianza del 95 %**
+
+```{r}
+IC_predial <- exp(confint(modelo_predial))
+
+tabla_IC_predial <- data.frame(
+  Variable = names(coef(modelo_predial)),
+  Coeficiente = coef(modelo_predial),
+  OR = exp(coef(modelo_predial)),
+  LI_95 = IC_predial[, 1],
+  LS_95 = IC_predial[, 2],
+  Valor_p = summary(modelo_predial)$coefficients[, 4],
+  row.names = NULL
+)
+
+knitr::kable(tabla_IC_predial, digits = 4)
+```
+
+Los intervalos de confianza permiten analizar la 
+incertidumbre de las estimaciones de los Odds Ratio 
+y complementar la interpretación de la significancia 
+estadística de las variables.
+
+**7. Interpretación de los coeficientes y Odds Ratio**
+
+**Interpretación de los coeficientes**
+
+Las variables valor del impuesto, zona rural y mora 
+anterior presentan coeficientes positivos, lo que 
+indica una asociación con una mayor probabilidad 
+de mora en el pago del impuesto predial.
+
+Por otra parte, los ingresos, la notificación y la 
+facilidad de pago presentan coeficientes negativos, 
+lo que indica una asociación con una menor 
+probabilidad de mora.
+
+**Interpretación de los Odds Ratio (OR)**
+
+**Ingresos (OR = 0.6632)**
+
+Por cada millón de pesos adicional en los ingresos 
+mensuales del contribuyente, los momios de presentar 
+mora disminuyen aproximadamente un 33.68 %.
+
+**Valor del impuesto (OR = 1.8315)**
+
+Por cada millón de pesos adicional en el valor 
+anual del impuesto predial, los momios de presentar 
+mora aumentan aproximadamente un 83.15 %.
+
+**Zona rural (OR = 1.7631)**
+
+Los contribuyentes ubicados en la zona rural 
+presentan momios de mora un 76.31 % mayores 
+que los contribuyentes de la zona urbana.
+
+**Mora anterior (OR = 3.0184)**
+
+Los contribuyentes que tienen antecedentes de mora 
+presentan aproximadamente 3.02 veces los momios 
+de incumplimiento frente a quienes no tienen 
+antecedentes de mora.
+
+**Notificación (OR = 0.5259)**
+
+Los contribuyentes que reciben recordatorios de 
+pago presentan momios de mora aproximadamente 
+un 47.41 % menores que aquellos que no los reciben.
+
+**Facilidad de pago (OR = 0.4835)**
+
+Los contribuyentes que tienen acceso a facilidades 
+de pago presentan momios de mora aproximadamente 
+un 51.65 % menores que quienes no cuentan con 
+estas alternativas.
+
+Todas las interpretaciones anteriores se realizan 
+manteniendo constantes las demás variables del modelo.
+
+**Significancia estadística**
+
+Las seis variables explicativas presentan valores 
+p inferiores a 0.05, por lo cual son estadísticamente 
+significativas dentro del modelo estimado.
+
+**Análisis desde la Administración Pública**
+
+Los resultados del ejercicio permiten identificar 
+la mora anterior como un factor relevante asociado 
+con el incumplimiento tributario.
+
+Asimismo, las notificaciones y las facilidades 
+de pago presentan asociaciones favorables con 
+el cumplimiento de las obligaciones tributarias.
+
+Desde la Administración Pública, estos resultados 
+permiten plantear estrategias preventivas, como 
+recordatorios oportunos, acuerdos de pago y 
+acompañamiento a los contribuyentes.
+
+Sin embargo, es importante aclarar que los datos 
+son simulados y que el modelo identifica asociaciones 
+estadísticas, mas no relaciones de causalidad.
+
+** 8. Estimación del modelo con la base completa**
+
+```{r}
+modelo_predial_completo <- glm(
+  mora ~ ingresos + valor_impuesto + zona_rural +
+    mora_anterior + notificacion + facilidad_pago,
+  data = datos_predial,
+  family = binomial(link = "logit")
+)
+
+summary(modelo_predial_completo)
+```
+
+**Probabilidades estimadas de mora**
+
+Se calculan las probabilidades estimadas de mora 
+para los contribuyentes de la base de datos simulada.
+
+```{r}
+datos_predial$probabilidad <- predict(
+  modelo_predial_completo,
+  newdata = datos_predial,
+  type = "response"
+)
+
+head(datos_predial[, c("mora", "probabilidad")])
+```
+
+**Distribución de las probabilidades estimadas**
+
+```{r}
+library(ggplot2)
+
+datos_predial$mora_factor <- factor(
+  datos_predial$mora,
+  levels = c(0, 1),
+  labels = c("Al día", "En mora")
+)
+
+ggplot(datos_predial,
+       aes(x = probabilidad, fill = mora_factor)) +
+  geom_histogram(
+    bins = 25,
+    alpha = 0.65,
+    position = "identity"
+  ) +
+  labs(
+    title = "Probabilidades estimadas de mora",
+    x = "Probabilidad estimada",
+    y = "Frecuencia",
+    fill = "Mora observada"
+  ) +
+  theme_minimal()
+```
+
+El histograma permite visualizar la distribución 
+de las probabilidades estimadas y analizar la 
+separación entre los contribuyentes que presentan 
+mora y aquellos que se encuentran al día.
+
+**Interpretación del histograma**
+
+La distribución de las probabilidades estimadas 
+permite observar que los contribuyentes al día 
+se concentran principalmente en los valores bajos 
+de probabilidad de mora.
+
+La superposición entre las categorías indica que 
+el modelo no logra diferenciar perfectamente a 
+todos los contribuyentes, por lo que pueden 
+presentarse errores de clasificación.
+
+**9. Evaluación del modelo**
+
+Para evaluar la capacidad predictiva del modelo de 
+regresión logística binaria, se utiliza el conjunto 
+de datos de prueba, calculando las probabilidades 
+estimadas de mora y aplicando inicialmente un umbral 
+de clasificación de 0.50.
+
+**Predicción de probabilidades**
+
+```{r}
+prob_predial <- predict(
+  modelo_predial,
+  newdata = prueba_predial,
+  type = "response"
+)
+
+head(prob_predial)
+```
+
+**Clasificación de los contribuyentes**
+
+```{r}
+prediccion_predial <- ifelse(
+  prob_predial >= 0.50, 1, 0
+)
+
+head(prediccion_predial)
+```
+
+**Matriz de confusión**
+
+```{r}
+matriz_predial <- table(
+  Observado = factor(prueba_predial$mora,
+                     levels = c(0, 1)),
+  Predicho = factor(prediccion_predial,
+                    levels = c(0, 1))
+)
+
+matriz_predial
+```
+
+La matriz de confusión permite comparar los 
+resultados observados con las predicciones 
+realizadas por el modelo.
+
+- Verdaderos positivos: contribuyentes en mora 
+  correctamente identificados.
+
+- Verdaderos negativos: contribuyentes al día 
+  correctamente identificados.
+
+- Falsos positivos: contribuyentes al día 
+  clasificados incorrectamente como morosos.
+
+- Falsos negativos: contribuyentes en mora 
+  que el modelo no logra identificar.
+
+**10 .Cálculo de las métricas de evaluación**
+
+```{r}
+VN <- matriz_predial["0", "0"]
+FP <- matriz_predial["0", "1"]
+FN <- matriz_predial["1", "0"]
+VP <- matriz_predial["1", "1"]
+
+exactitud <- (VP + VN) / sum(matriz_predial)
+
+sensibilidad <- VP / (VP + FN)
+
+especificidad <- VN / (VN + FP)
+
+precision <- VP / (VP + FP)
+
+metricas_predial <- data.frame(
+  Metrica = c(
+    "Exactitud",
+    "Sensibilidad",
+    "Especificidad",
+    "Precision"
+  ),
+  Resultado = round(c(
+    exactitud,
+    sensibilidad,
+    especificidad,
+    precision
+  ) * 100, 2)
+)
+
+knitr::kable(metricas_predial)
+```
+
+**Interpretación de las métricas**
+
+- **Exactitud:** porcentaje total de contribuyentes 
+  correctamente clasificados.
+
+- **Sensibilidad:** capacidad del modelo para 
+  identificar a los contribuyentes en mora.
+
+- **Especificidad:** capacidad del modelo para 
+  identificar a los contribuyentes al día.
+
+- **Precisión:** proporción de contribuyentes 
+  realmente en mora entre aquellos clasificados 
+  como morosos por el modelo.
+
+**11 .Curva ROC y área bajo la curva (AUC)**
+
+```{r}
+library(pROC)
+
+roc_predial <- roc(
+  prueba_predial$mora,
+  prob_predial,
+  levels = c(0, 1),
+  direction = "<"
+)
+
+plot(
+  roc_predial,
+  col = "steelblue",
+  lwd = 3,
+  main = "Curva ROC - Modelo de impuesto predial",
+  print.auc = TRUE,
+  legacy.axes = TRUE
+)
+
+auc(roc_predial)
+```
+
+La curva ROC permite evaluar la capacidad del 
+modelo para diferenciar entre los contribuyentes 
+que presentan mora y aquellos que se encuentran 
+al día.
+
+El área bajo la curva (AUC) permite medir la 
+capacidad de discriminación del modelo considerando 
+diferentes umbrales de clasificación.
+
+**Interpretación del AUC**
+
+El modelo obtuvo un área bajo la curva ROC 
+(AUC) de 0.814, lo que indica una buena capacidad 
+para diferenciar entre los contribuyentes en mora 
+y aquellos que se encuentran al día.
+
+Este resultado significa que el modelo tiene 
+aproximadamente un 81.4 % de probabilidad de 
+asignar un mayor riesgo de mora a un contribuyente 
+moroso que a uno que se encuentra al día, 
+seleccionados aleatoriamente del conjunto de prueba.
+
+Sin embargo, este resultado debe complementarse 
+con las demás métricas de evaluación del modelo.
+
+
+**12 .Diagnóstico de multicolinealidad (VIF)**
+
+El factor de inflación de la varianza (VIF) 
+permite identificar posibles problemas de 
+multicolinealidad entre las variables explicativas 
+del modelo de regresión logística binaria.
+
+```{r}
+library(car)
+
+vif_predial <- vif(modelo_predial_completo)
+
+vif_predial
+```
+
+**Tabla de resultados del VIF**
+
+```{r}
+tabla_vif <- data.frame(
+  Variable = names(vif_predial),
+  VIF = round(as.numeric(vif_predial), 4)
+)
+
+knitr::kable(tabla_vif)
+```
+
+**Criterios de interpretación**
+
+- VIF cercano a 1: ausencia de multicolinealidad.
+- VIF inferior a 5: generalmente aceptable.
+- VIF entre 5 y 10: posible multicolinealidad elevada.
+- VIF superior a 10: multicolinealidad severa.
+
+**Interpretación de los resultados del VIF**
+
+Los resultados obtenidos presentan valores del VIF 
+entre 1.0092 y 1.0518, los cuales se encuentran 
+considerablemente por debajo del límite de 5.
+
+Esto indica que no existen problemas importantes 
+de multicolinealidad entre las variables 
+explicativas del modelo.
+
+La variable ingresos presenta el valor más alto 
+del VIF, con 1.0518, mientras que la variable 
+zona rural presenta el valor más bajo, con 1.0092.
+
+Por lo tanto, no es necesario eliminar ninguna 
+variable explicativa por motivos de multicolinealidad.
+
+**13 .Prueba de bondad de ajuste de Hosmer-Lemeshow**
+
+La prueba de Hosmer-Lemeshow permite evaluar 
+la bondad de ajuste del modelo de regresión 
+logística binaria.
+
+**Hipótesis**
+
+- H0: No existen diferencias significativas entre 
+  los valores observados y los valores estimados.
+
+- H1: Existen diferencias significativas entre 
+  los valores observados y los valores estimados.
+
+```{r}
+library(ResourceSelection)
+
+hosmer_predial <- hoslem.test(
+  datos_predial$mora,
+  fitted(modelo_predial_completo),
+  g = 10
+)
+
+hosmer_predial
+```
+
+**Criterios de interpretación**
+
+- Si el valor p es mayor a 0.05, no se rechaza 
+  la hipótesis nula y no se encuentra evidencia 
+  estadística de falta de ajuste.
+
+- Si el valor p es menor o igual a 0.05, se 
+  rechaza la hipótesis nula y existe evidencia 
+  de falta de ajuste del modelo.
+  
+**Interpretación de los resultados**
+
+La prueba de Hosmer-Lemeshow obtuvo un estadístico 
+Chi-cuadrado de 3.3479, con 8 grados de libertad 
+y un valor p de 0.9107.
+
+Debido a que el valor p es superior al nivel de 
+significancia de 0.05, no se rechaza la hipótesis 
+nula.
+
+Por lo tanto, no se encuentra evidencia estadística 
+de falta de ajuste entre los valores observados 
+y las probabilidades estimadas por el modelo.
+
+Este resultado es favorable para la bondad de 
+ajuste del modelo dentro de la base de datos 
+simulada, aunque no garantiza por sí solo su 
+capacidad predictiva.
+
+**14 .Predicción de nuevos contribuyentes**
+
+Con el propósito de demostrar la aplicación práctica 
+del modelo, se plantean tres casos hipotéticos de 
+contribuyentes del impuesto predial.
+
+```{r}
+nuevos_predial <- data.frame(
+  ingresos = c(1.2, 3.5, 7.0),
+  valor_impuesto = c(2.5, 1.5, 0.8),
+  zona_rural = c(1, 0, 0),
+  mora_anterior = c(1, 1, 0),
+  notificacion = c(0, 1, 1),
+  facilidad_pago = c(0, 0, 1)
+)
+
+knitr::kable(nuevos_predial)
+```
+
+**Estimación de la probabilidad de mora**
+
+```{r}
+nuevos_predial$probabilidad_mora <- predict(
+  modelo_predial_completo,
+  newdata = nuevos_predial,
+  type = "response"
+)
+
+nuevos_predial$porcentaje_mora <- round(
+  nuevos_predial$probabilidad_mora * 100, 2
+)
+
+nuevos_predial$clasificacion <- ifelse(
+  nuevos_predial$probabilidad_mora >= 0.50,
+  "En riesgo de mora",
+  "Sin alerta de mora"
+)
+
+knitr::kable(nuevos_predial, digits = 4)
+```
+
+**Representación gráfica de las predicciones**
+
+```{r}
+barplot(
+  nuevos_predial$porcentaje_mora,
+  names.arg = c(
+    "Contribuyente 1",
+    "Contribuyente 2",
+    "Contribuyente 3"
+  ),
+  col = c("tomato", "orange", "steelblue"),
+  ylim = c(0, 100),
+  main = "Probabilidad estimada de mora",
+  ylab = "Probabilidad de mora (%)"
+)
+
+abline(h = 50, col = "red", lty = 2)
+```
+
+**Interpretación de las predicciones**
+
+El contribuyente 1 presenta la mayor probabilidad 
+estimada de mora, debido a sus bajos ingresos, 
+el elevado valor del impuesto, sus antecedentes 
+de incumplimiento y la falta de facilidades de pago.
+
+El contribuyente 2 presenta una probabilidad 
+inferior al umbral de clasificación, aunque cuenta 
+con antecedentes de mora.
+
+El contribuyente 3 presenta la menor probabilidad 
+estimada de mora, debido a sus mayores ingresos, 
+la ausencia de antecedentes de incumplimiento y 
+el acceso a facilidades de pago.
+
+Desde la Administración Pública, estas predicciones 
+podrían facilitar la implementación de estrategias 
+preventivas y la priorización del acompañamiento 
+a los contribuyentes.
+
+La clasificación representa una estimación 
+estadística y no una certeza de incumplimiento.
+
+
+**15 .Análisis de los resultados de la matriz de confusión**
+
+El modelo clasificó correctamente a 280 contribuyentes 
+que se encuentran al día y a 19 contribuyentes que 
+presentan mora.
+
+Sin embargo, 10 contribuyentes fueron clasificados 
+incorrectamente como morosos y 52 contribuyentes 
+que realmente presentan mora no fueron identificados 
+por el modelo.
+
+**Interpretación de las métricas obtenidas**
+
+**Exactitud (82.83 %)**
+
+El modelo clasificó correctamente a 299 de los 
+361 contribuyentes del conjunto de prueba.
+
+**Sensibilidad (26.76 %)**
+
+El modelo identificó correctamente a 19 de los 
+71 contribuyentes que realmente presentan mora.
+
+Este resultado evidencia una limitación importante 
+en la detección de contribuyentes morosos.
+
+**Especificidad (96.55 %)**
+
+El modelo identificó correctamente a 280 de los 
+290 contribuyentes que se encuentran al día.
+
+**Precisión (65.52 %)**
+
+De los 29 contribuyentes clasificados como morosos, 
+19 realmente presentan mora.
+
+**Análisis general del desempeño**
+
+Aunque el modelo presenta una exactitud del 82.83 % 
+y un AUC de 0.814, su sensibilidad es baja cuando 
+se utiliza un umbral de clasificación de 0.50.
+
+Esto puede relacionarse con el desequilibrio entre 
+las categorías de la variable dependiente, debido 
+a que la mayoría de los contribuyentes simulados 
+se encuentran al día.
+
+Desde la Administración Pública, sería conveniente 
+evaluar umbrales de clasificación inferiores a 0.50 
+para mejorar la detección preventiva de contribuyentes 
+con riesgo de mora, teniendo en cuenta el posible 
+aumento de falsos positivos.
+
+# .Consideraciones éticas
+
+La aplicación de modelos predictivos en la 
+Administración Pública debe garantizar el respeto 
+por los derechos de los ciudadanos, la protección 
+de los datos personales y el manejo responsable 
+de la información.
+
+El modelo no debe utilizarse para discriminar a 
+los contribuyentes por su ubicación geográfica 
+o condición económica, ni para imponer sanciones 
+automáticas.
+
+Las predicciones deben servir como herramienta 
+de apoyo para los funcionarios y no reemplazar 
+su criterio en la toma de decisiones.
+
+Es importante aclarar que la información utilizada 
+en este proyecto es simulada y tiene fines 
+exclusivamente académicos.
+
+# .Recomendaciones institucionales
+
+A partir de los resultados obtenidos, se plantean 
+las siguientes recomendaciones para la administración 
+municipal de Fresno, Tolima:
+
+- Fortalecer las estrategias de notificación y 
+  recordatorios oportunos de pago.
+
+- Promover acuerdos y facilidades de pago para 
+  los contribuyentes con dificultades económicas.
+
+- Mejorar los canales de atención y orientación 
+  tributaria en las zonas rurales.
+
+- Implementar estrategias preventivas de 
+  acompañamiento a los contribuyentes con 
+  antecedentes de mora.
+
+- Evaluar periódicamente el desempeño del modelo, 
+  especialmente su sensibilidad, debido a las 
+  limitaciones identificadas en la detección 
+  de contribuyentes morosos.
+
+- Validar el modelo con información institucional 
+  real antes de considerar su implementación.
+
+# .Conclusión general
+
+El desarrollo de este proyecto nos permitió comprender 
+la utilidad de la regresión logística binaria como 
+herramienta de análisis y apoyo a la toma de 
+decisiones en la Administración Pública.
+
+Mediante una base de datos simulada de 1200 
+contribuyentes, se identificaron factores asociados 
+con la mora en el pago del impuesto predial, entre 
+los cuales se destacan los antecedentes de mora, 
+los ingresos, el valor del impuesto, la ubicación 
+geográfica, las notificaciones y las facilidades 
+de pago.
+
+El modelo obtuvo una exactitud del 82.83 % y un 
+AUC de 0.814, evidenciando una buena capacidad 
+de discriminación. Sin embargo, la baja sensibilidad 
+del 26.76 % demuestra que existen limitaciones 
+en la identificación de los contribuyentes morosos.
+
+Desde la perspectiva de la Administración Pública, 
+este tipo de herramientas podría contribuir al 
+fortalecimiento de la gestión tributaria, la 
+optimización de los recursos institucionales y 
+el diseño de estrategias preventivas que favorezcan 
+el recaudo municipal.
+
+
