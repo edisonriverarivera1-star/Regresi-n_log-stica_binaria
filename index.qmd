@@ -1239,9 +1239,9 @@ municipal de Fresno, Tolima:
 - Validar el modelo con información institucional 
   real antes de considerar su implementación.
 
-#.Conclusión general
+# .Conclusión general
 
-El desarrollo de este proyecto permitió comprender 
+El desarrollo de este proyecto nos permitió comprender 
 la utilidad de la regresión logística binaria como 
 herramienta de análisis y apoyo a la toma de 
 decisiones en la Administración Pública.
