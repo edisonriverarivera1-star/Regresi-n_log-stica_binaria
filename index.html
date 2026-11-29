@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Edison Rivera Rivera Katerine Petrel Bernal Antonio Jaraba Adriana constanza Rodriguez Yesica Lorena Jaramillo">
+<meta name="author" content="Edison Rivera Rivera Katerine Petrel Bernal Antonio Jaraba Adriana Constanza Rodriguez Yesica Lorena Jaramillo">
 
 <title>Regresión logística binaria</title>
 <style>
@@ -146,7 +146,7 @@ window.Quarto = {
     <div class="quarto-title-meta-heading">Afiliación</div>
     
       <div class="quarto-title-meta-contents">
-      <p class="author">Edison Rivera Rivera<br>Katerine Petrel Bernal<br>Antonio Jaraba<br>Adriana constanza Rodriguez<br>Yesica Lorena Jaramillo </p>
+      <p class="author">Edison Rivera Rivera<br>Katerine Petrel Bernal<br>Antonio Jaraba<br>Adriana Constanza Rodriguez<br>Yesica Lorena Jaramillo </p>
     </div>
     <div class="quarto-title-meta-contents">
           <p class="affiliation">
@@ -180,28 +180,21 @@ window.Quarto = {
   <li><a href="#solucion-de-actividades" id="toc-solucion-de-actividades" class="nav-link active" data-scroll-target="#solucion-de-actividades"><span class="header-section-number">1</span> . Solucion de actividades</a>
   <ul class="collapse">
   <li><a href="#actividad-1.-comprensión-teórica" id="toc-actividad-1.-comprensión-teórica" class="nav-link" data-scroll-target="#actividad-1.-comprensión-teórica"><span class="header-section-number">1.1</span> .Actividad 1. Comprensión teórica</a></li>
+  <li><a href="#actividad-2.-interpretación-de-resultados" id="toc-actividad-2.-interpretación-de-resultados" class="nav-link" data-scroll-target="#actividad-2.-interpretación-de-resultados"><span class="header-section-number">1.2</span> .Actividad 2. Interpretación de resultados</a></li>
   </ul></li>
-  <li><a href="#actividad-2.-interpretación-de-resultados" id="toc-actividad-2.-interpretación-de-resultados" class="nav-link" data-scroll-target="#actividad-2.-interpretación-de-resultados"><span class="header-section-number">2</span> .Actividad 2. Interpretación de resultados</a>
+  <li><a href="#actividad-3.-cambio-del-umbral-de-clasificación" id="toc-actividad-3.-cambio-del-umbral-de-clasificación" class="nav-link" data-scroll-target="#actividad-3.-cambio-del-umbral-de-clasificación"><span class="header-section-number">2</span> .Actividad 3. Cambio del umbral de clasificación</a>
   <ul class="collapse">
-  <li><a href="#resultados-del-modelo" id="toc-resultados-del-modelo" class="nav-link" data-scroll-target="#resultados-del-modelo"><span class="header-section-number">2.1</span> .Resultados del modelo</a></li>
+  <li><a href="#respuestas" id="toc-respuestas" class="nav-link" data-scroll-target="#respuestas"><span class="header-section-number">2.1</span> .Respuestas</a></li>
   </ul></li>
-  <li><a href="#actividad-3.-cambio-del-umbral-de-clasificación" id="toc-actividad-3.-cambio-del-umbral-de-clasificación" class="nav-link" data-scroll-target="#actividad-3.-cambio-del-umbral-de-clasificación"><span class="header-section-number">3</span> .Actividad 3. Cambio del umbral de clasificación</a>
+  <li><a href="#actividad-4.-nuevo-problema-de-clasificación" id="toc-actividad-4.-nuevo-problema-de-clasificación" class="nav-link" data-scroll-target="#actividad-4.-nuevo-problema-de-clasificación"><span class="header-section-number">3</span> .Actividad 4. Nuevo problema de clasificación</a>
   <ul class="collapse">
-  <li><a href="#preparación-de-los-datos-y-del-modelo" id="toc-preparación-de-los-datos-y-del-modelo" class="nav-link" data-scroll-target="#preparación-de-los-datos-y-del-modelo"><span class="header-section-number">3.1</span> Preparación de los datos y del modelo</a></li>
-  <li><a href="#clasificación-con-umbral-de-0.40" id="toc-clasificación-con-umbral-de-0.40" class="nav-link" data-scroll-target="#clasificación-con-umbral-de-0.40"><span class="header-section-number">3.2</span> .Clasificación con umbral de 0.40</a>
-  <ul class="collapse">
-  <li><a href="#respuestas" id="toc-respuestas" class="nav-link" data-scroll-target="#respuestas"><span class="header-section-number">3.2.1</span> Respuestas</a></li>
+  <li><a href="#planteamiento-del-problema" id="toc-planteamiento-del-problema" class="nav-link" data-scroll-target="#planteamiento-del-problema"><span class="header-section-number">3.1</span> .Planteamiento del problema</a></li>
+  <li><a href="#actividad-5.-proyecto-aplicado" id="toc-actividad-5.-proyecto-aplicado" class="nav-link" data-scroll-target="#actividad-5.-proyecto-aplicado"><span class="header-section-number">3.2</span> .Actividad 5. Proyecto aplicado</a></li>
+  <li><a href="#título-del-proyecto" id="toc-título-del-proyecto" class="nav-link" data-scroll-target="#título-del-proyecto"><span class="header-section-number">3.3</span> .Título del proyecto</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#actividad-4.-nuevo-problema-de-clasificación" id="toc-actividad-4.-nuevo-problema-de-clasificación" class="nav-link" data-scroll-target="#actividad-4.-nuevo-problema-de-clasificación"><span class="header-section-number">4</span> .Actividad 4. Nuevo problema de clasificación</a>
-  <ul class="collapse">
-  <li><a href="#planteamiento-del-problema" id="toc-planteamiento-del-problema" class="nav-link" data-scroll-target="#planteamiento-del-problema"><span class="header-section-number">4.1</span> .Planteamiento del problema</a></li>
-  <li><a href="#actividad-5.-proyecto-aplicado" id="toc-actividad-5.-proyecto-aplicado" class="nav-link" data-scroll-target="#actividad-5.-proyecto-aplicado"><span class="header-section-number">4.2</span> .Actividad 5. Proyecto aplicado</a></li>
-  <li><a href="#título-del-proyecto" id="toc-título-del-proyecto" class="nav-link" data-scroll-target="#título-del-proyecto"><span class="header-section-number">4.3</span> .Título del proyecto</a></li>
-  </ul></li>
-  <li><a href="#consideraciones-éticas" id="toc-consideraciones-éticas" class="nav-link" data-scroll-target="#consideraciones-éticas"><span class="header-section-number">5</span> .Consideraciones éticas</a></li>
-  <li><a href="#recomendaciones-institucionales" id="toc-recomendaciones-institucionales" class="nav-link" data-scroll-target="#recomendaciones-institucionales"><span class="header-section-number">6</span> .Recomendaciones institucionales</a></li>
-  <li><a href="#conclusión-general" id="toc-conclusión-general" class="nav-link" data-scroll-target="#conclusión-general"><span class="header-section-number">7</span> .Conclusión general</a></li>
+  <li><a href="#consideraciones-éticas" id="toc-consideraciones-éticas" class="nav-link" data-scroll-target="#consideraciones-éticas"><span class="header-section-number">4</span> .Consideraciones éticas</a></li>
+  <li><a href="#recomendaciones-institucionales" id="toc-recomendaciones-institucionales" class="nav-link" data-scroll-target="#recomendaciones-institucionales"><span class="header-section-number">5</span> .Recomendaciones institucionales</a></li>
+  <li><a href="#conclusión-general" id="toc-conclusión-general" class="nav-link" data-scroll-target="#conclusión-general"><span class="header-section-number">6</span> .Conclusión general</a></li>
   </ul>
 </nav>
 </div>
@@ -225,40 +218,22 @@ body{
 <h1 data-number="1"><span class="header-section-number">1</span> . Solucion de actividades</h1>
 <section id="actividad-1.-comprensión-teórica" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="actividad-1.-comprensión-teórica"><span class="header-section-number">1.1</span> .Actividad 1. Comprensión teórica</h2>
-<ol type="1">
-<li>¿Por qué es apropiado utilizar la regresión logística binaria cuando existen dos categorías en la variable dependiente?</li>
-</ol>
+<p><strong>1. ¿Por qué es apropiado utilizar la regresión logística binaria cuando existen dos categorías en la variable dependiente?</strong></p>
 <p>Porque permite calcular la probabilidad de que ocurra o no un determinado evento. Por ejemplo, en una alcaldía podemos estimar si un trámite administrativo se retrasará (1) o no se retrasará (0), obteniendo probabilidades entre 0 y 1.</p>
-<ol start="2" type="1">
-<li>¿Cuál es la diferencia entre probabilidad y momios (odds)?</li>
-</ol>
+<p><strong>2. ¿Cuál es la diferencia entre probabilidad y momios (odds)?</strong></p>
 <p>La probabilidad indica qué tan posible es que ocurra un evento, mientras que los momios relacionan la posibilidad de que ocurra con la posibilidad de que no ocurra.</p>
 <p>Por ejemplo, si un trámite tiene una probabilidad de retraso del 80 %, sus momios serían:</p>
 <p><span class="math display">
 Odds = \frac{0.80}{1-0.80} = 4
 </span> Esto significa que los momios de retraso son de 4 a 1.</p>
-<ol start="3" type="1">
-<li>¿Qué representa el logit?</li>
-</ol>
+<p><strong>3. ¿Qué representa el logit?</strong></p>
 <p>Representa el logaritmo natural de los momios. Permite relacionar las variables explicativas con el evento que se desea predecir mediante el modelo estadístico.</p>
-<ol start="4" type="1">
-<li>¿Cómo interpretar un OR superior o inferior a 1?</li>
-</ol>
-<ul>
-<li>OR superior a 1: aumentan los momios de ocurrencia del evento.</li>
-<li>OR inferior a 1: disminuyen los momios de ocurrencia del evento.</li>
-<li>OR igual a 1: no existe cambio en los momios asociado a esa variable.</li>
-</ul>
-<ol start="5" type="1">
-<li>¿Por qué el OR no representa directamente un cambio en puntos porcentuales de probabilidad?</li>
-</ol>
+<p><strong>4. ¿Cómo interpretar un OR superior o inferior a 1?</strong> - OR superior a 1: aumentan los momios de ocurrencia del evento. - OR inferior a 1: disminuyen los momios de ocurrencia del evento. - OR igual a 1: no existe cambio en los momios asociado a esa variable. 5. ¿Por qué el OR no representa directamente un cambio en puntos porcentuales de probabilidad?</p>
 <p>Porque el OR mide cambios en los momios y no directamente en la probabilidad. La variación de la probabilidad depende de las condiciones iniciales y de las demás variables incluidas en el modelo.</p>
 </section>
-</section>
-<section id="actividad-2.-interpretación-de-resultados" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> .Actividad 2. Interpretación de resultados</h1>
-<section id="resultados-del-modelo" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="resultados-del-modelo"><span class="header-section-number">2.1</span> .Resultados del modelo</h2>
+<section id="actividad-2.-interpretación-de-resultados" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="actividad-2.-interpretación-de-resultados"><span class="header-section-number">1.2</span> .Actividad 2. Interpretación de resultados</h2>
+<p><strong>Resultados del modelo</strong></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -325,11 +300,10 @@ Odds = \frac{0.80}{1-0.80} = 4
 <p>No, porque el modelo permite identificar asociaciones estadísticas entre las variables, pero no demuestra una relación de causalidad. Además, los datos utilizados en este ejercicio son simulados.</p>
 </section>
 </section>
-<section id="actividad-3.-cambio-del-umbral-de-clasificación" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> .Actividad 3. Cambio del umbral de clasificación</h1>
+<section id="actividad-3.-cambio-del-umbral-de-clasificación" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> .Actividad 3. Cambio del umbral de clasificación</h1>
 <p>Se realiza nuevamente la clasificación utilizando los umbrales de 0.40 y 0.60, con el propósito de comparar la capacidad del modelo para detectar retrasos en los trámites administrativos.</p>
-<section id="preparación-de-los-datos-y-del-modelo" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="preparación-de-los-datos-y-del-modelo"><span class="header-section-number">3.1</span> Preparación de los datos y del modelo</h2>
+<p><strong>Preparación de los datos y del modelo</strong></p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -389,9 +363,7 @@ Odds = \frac{0.80}{1-0.80} = 4
 0.11026312 0.08622938 0.08774877 0.20807451 0.63463647 0.24137417 </code></pre>
 </div>
 </div>
-</section>
-<section id="clasificación-con-umbral-de-0.40" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="clasificación-con-umbral-de-0.40"><span class="header-section-number">3.2</span> .Clasificación con umbral de 0.40</h2>
+<p><strong>Clasificación con umbral de 0.40</strong></p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold">
 <summary>Ver código</summary>
@@ -503,8 +475,8 @@ Observado   0   1
 </table>
 </div>
 </div>
-<section id="respuestas" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="respuestas"><span class="header-section-number">3.2.1</span> Respuestas</h3>
+<section id="respuestas" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="respuestas"><span class="header-section-number">2.1</span> .Respuestas</h2>
 <p><strong>1. ¿Qué sucede con la sensibilidad al disminuir el umbral?</strong></p>
 <p>Al disminuir el umbral de clasificación, la sensibilidad tiende a aumentar, debido a que el modelo identifica una mayor cantidad de trámites que realmente presentan retrasos. Esto permite detectar oportunamente posibles problemas en la gestión administrativa.</p>
 <p><strong>2. ¿Qué sucede con la cantidad de falsos positivos?</strong></p>
@@ -516,11 +488,10 @@ Observado   0   1
 <p>Por lo tanto, la entidad debe buscar un equilibrio entre la prevención de los retrasos y la capacidad institucional para atender las alertas generadas por el modelo.</p>
 </section>
 </section>
-</section>
-<section id="actividad-4.-nuevo-problema-de-clasificación" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> .Actividad 4. Nuevo problema de clasificación</h1>
-<section id="planteamiento-del-problema" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="planteamiento-del-problema"><span class="header-section-number">4.1</span> .Planteamiento del problema</h2>
+<section id="actividad-4.-nuevo-problema-de-clasificación" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> .Actividad 4. Nuevo problema de clasificación</h1>
+<section id="planteamiento-del-problema" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="planteamiento-del-problema"><span class="header-section-number">3.1</span> .Planteamiento del problema</h2>
 <p>Una alcaldía municipal necesita identificar cuáles solicitudes ciudadanas requieren una revisión especializada, con el propósito de mejorar la calidad de la atención y optimizar los recursos institucionales.</p>
 <p><strong>Variable dependiente</strong></p>
 <p>La variable dependiente será la necesidad de revisión especializada, representada mediante dos categorías:</p>
@@ -585,11 +556,11 @@ Observado   0   1
 <p><strong>Conclusión</strong></p>
 <p>La regresión logística binaria puede convertirse en una herramienta de apoyo para la Administración Pública, facilitando la identificación de solicitudes que requieren mayor atención.</p>
 </section>
-<section id="actividad-5.-proyecto-aplicado" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="actividad-5.-proyecto-aplicado"><span class="header-section-number">4.2</span> .Actividad 5. Proyecto aplicado</h2>
+<section id="actividad-5.-proyecto-aplicado" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="actividad-5.-proyecto-aplicado"><span class="header-section-number">3.2</span> .Actividad 5. Proyecto aplicado</h2>
 </section>
-<section id="título-del-proyecto" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="título-del-proyecto"><span class="header-section-number">4.3</span> .Título del proyecto</h2>
+<section id="título-del-proyecto" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="título-del-proyecto"><span class="header-section-number">3.3</span> .Título del proyecto</h2>
 <p><strong>Modelo de regresión logística binaria para predecir el riesgo de mora en el pago del impuesto predial en el municipio de Fresno, Tolima.</strong></p>
 <p><strong>1. Planteamiento del problema</strong></p>
 <p>El impuesto predial constituye una fuente importante de ingresos propios para los municipios, ya que permite financiar programas, proyectos y servicios orientados al bienestar de la comunidad.</p>
@@ -1655,15 +1626,15 @@ X-squared = 3.3479, df = 8, p-value = 0.9107</code></pre>
 <p>Desde la Administración Pública, sería conveniente evaluar umbrales de clasificación inferiores a 0.50 para mejorar la detección preventiva de contribuyentes con riesgo de mora, teniendo en cuenta el posible aumento de falsos positivos.</p>
 </section>
 </section>
-<section id="consideraciones-éticas" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> .Consideraciones éticas</h1>
+<section id="consideraciones-éticas" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> .Consideraciones éticas</h1>
 <p>La aplicación de modelos predictivos en la Administración Pública debe garantizar el respeto por los derechos de los ciudadanos, la protección de los datos personales y el manejo responsable de la información.</p>
 <p>El modelo no debe utilizarse para discriminar a los contribuyentes por su ubicación geográfica o condición económica, ni para imponer sanciones automáticas.</p>
 <p>Las predicciones deben servir como herramienta de apoyo para los funcionarios y no reemplazar su criterio en la toma de decisiones.</p>
 <p>Es importante aclarar que la información utilizada en este proyecto es simulada y tiene fines exclusivamente académicos.</p>
 </section>
-<section id="recomendaciones-institucionales" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> .Recomendaciones institucionales</h1>
+<section id="recomendaciones-institucionales" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> .Recomendaciones institucionales</h1>
 <p>A partir de los resultados obtenidos, se plantean las siguientes recomendaciones para la administración municipal de Fresno, Tolima:</p>
 <ul>
 <li><p>Fortalecer las estrategias de notificación y recordatorios oportunos de pago.</p></li>
@@ -1674,8 +1645,8 @@ X-squared = 3.3479, df = 8, p-value = 0.9107</code></pre>
 <li><p>Validar el modelo con información institucional real antes de considerar su implementación.</p></li>
 </ul>
 </section>
-<section id="conclusión-general" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> .Conclusión general</h1>
+<section id="conclusión-general" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> .Conclusión general</h1>
 <p>El desarrollo de este proyecto nos permitió comprender la utilidad de la regresión logística binaria como herramienta de análisis y apoyo a la toma de decisiones en la Administración Pública.</p>
 <p>Mediante una base de datos simulada de 1200 contribuyentes, se identificaron factores asociados con la mora en el pago del impuesto predial, entre los cuales se destacan los antecedentes de mora, los ingresos, el valor del impuesto, la ubicación geográfica, las notificaciones y las facilidades de pago.</p>
 <p>El modelo obtuvo una exactitud del 82.83 % y un AUC de 0.814, evidenciando una buena capacidad de discriminación. Sin embargo, la baja sensibilidad del 26.76 % demuestra que existen limitaciones en la identificación de los contribuyentes morosos.</p>

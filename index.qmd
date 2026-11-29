@@ -2,7 +2,7 @@
 title: "Regresión logística binaria"
 subtitle: "ejercicio Práctico"
 author: 
-  - name: Edison Rivera Rivera<br>Katerine Petrel Bernal<br>Antonio Jaraba<br>Adriana constanza Rodriguez<br>Yesica Lorena Jaramillo
+  - name: Edison Rivera Rivera<br>Katerine Petrel Bernal<br>Antonio Jaraba<br>Adriana Constanza Rodriguez<br>Yesica Lorena Jaramillo
     affiliation: "Escuela Superior de Administración Pública"
     affiliation-url: "https://www.esap.edu.co/"
 date: today
@@ -60,11 +60,11 @@ body{
 
 ## .Actividad 1. Comprensión teórica
 
-1. ¿Por qué es apropiado utilizar la regresión logística binaria cuando existen dos categorías en la variable dependiente?
+**1. ¿Por qué es apropiado utilizar la regresión logística binaria cuando existen dos categorías en la variable dependiente?**
 
 Porque permite calcular la probabilidad de que ocurra o no un determinado evento. Por ejemplo, en una alcaldía podemos estimar si un trámite administrativo se retrasará (1) o no se retrasará (0), obteniendo probabilidades entre 0 y 1.
 
-2. ¿Cuál es la diferencia entre probabilidad y momios (odds)?
+**2. ¿Cuál es la diferencia entre probabilidad y momios (odds)?**
 
 La probabilidad indica qué tan posible es que ocurra un evento, mientras que los momios relacionan la posibilidad de que ocurra con la posibilidad de que no ocurra.
 
@@ -75,11 +75,11 @@ Odds = \frac{0.80}{1-0.80} = 4
 $$
 Esto significa que los momios de retraso son de 4 a 1.
 
-3. ¿Qué representa el logit?
+**3. ¿Qué representa el logit?**
 
 Representa el logaritmo natural de los momios. Permite relacionar las variables explicativas con el evento que se desea predecir mediante el modelo estadístico.
 
-4. ¿Cómo interpretar un OR superior o inferior a 1?
+**4. ¿Cómo interpretar un OR superior o inferior a 1?**
 - OR superior a 1: aumentan los momios de ocurrencia del evento.
 - OR inferior a 1: disminuyen los momios de ocurrencia del evento.
 - OR igual a 1: no existe cambio en los momios asociado a esa variable.
@@ -87,9 +87,9 @@ Representa el logaritmo natural de los momios. Permite relacionar las variables 
 
 Porque el OR mide cambios en los momios y no directamente en la probabilidad. La variación de la probabilidad depende de las condiciones iniciales y de las demás variables incluidas en el modelo.
 
-# .Actividad 2. Interpretación de resultados
+## .Actividad 2. Interpretación de resultados
 
-## .Resultados del modelo
+**Resultados del modelo**
 
 | Variable | Coeficiente | OR | Valor p |
 |---|---:|---:|---:|
@@ -156,7 +156,7 @@ la capacidad del modelo para detectar retrasos en los
 trámites administrativos.
 
 
-## Preparación de los datos y del modelo
+**Preparación de los datos y del modelo**
 
 ```{r}
 set.seed(2026)
@@ -211,7 +211,7 @@ prob_prueba <- predict(
 head(prob_prueba)
 ```
 
-## .Clasificación con umbral de 0.40
+**Clasificación con umbral de 0.40**
 
 ```{r}
 pred_040 <- ifelse(prob_prueba >= 0.40, 1, 0)
@@ -272,7 +272,7 @@ comparacion <- data.frame(
 knitr::kable(comparacion)
 ```
 
-### Respuestas
+## .Respuestas
 
 **1. ¿Qué sucede con la sensibilidad al disminuir 
 el umbral?**
